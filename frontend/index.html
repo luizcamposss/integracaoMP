@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <h1>Payment Test</h1>
+      <p class="subtitle">Simple frontend to test your payment API</p>
+
+      <form id="paymentForm">
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input type="number" id="amount" step="0.01" min="0" placeholder="50.00" required />
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <input type="text" id="description" placeholder="Test payment" required />
+        </div>
+
+        <button type="submit" id="submitBtn">Create Payment</button>
+      </form>
+
+      <div id="message" class="message"></div>
+
+      <div id="result" class="result hidden">
+        <h2>Payment Created</h2>
+        <p><strong>Payment ID:</strong> <span id="paymentId"></span></p>
+        <p><strong>Checkout URL:</strong> <a id="checkoutLink" href="#" target="_blank">Open checkout</a></p>
+
+        <button id="openCheckoutBtn" class="secondary-btn">Open Checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

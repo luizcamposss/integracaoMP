@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "nVAO2ojrwY4QDywuF4pxlnNnozGRHMBTczoZFKMcYp8=",
+  "Source": "api-payment",
+  "BasePath": "_content/api-payment",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

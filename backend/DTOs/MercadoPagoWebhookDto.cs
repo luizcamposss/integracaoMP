@@ -1,16 +1,21 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace api_payment.DTOs;
 
 public class MercadoPagoWebhookDto
 {
-    public WebhookData Data {get; set;} = new();
+    [JsonPropertyName("type")]
+    public string? Type { get; set; }
+
+    [JsonPropertyName("action")]
+    public string? Action { get; set; }
+
+    [JsonPropertyName("data")]
+    public MercadoPagoWebhookDataDto? Data { get; set; }
 }
 
-public class WebhookData
+public class MercadoPagoWebhookDataDto
 {
-    public string Id { get; set; } = string.Empty;
+    [JsonPropertyName("id")]
+    public string? Id { get; set; }
 }

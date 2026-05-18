@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using api_payment.Data;
 using api_payment.Models;
+using Google.Cloud.Firestore;
 
 namespace api_payment.Services;
 
@@ -22,22 +23,15 @@ public class FirebaseService
         await _context.Payments.Document(payment.Id).SetAsync(payment);
     }
     //metodo de atualizacao de pagamento
-    public async Task UpdatePaymentStatusAsync(string preferenceId, string status, string mpPaymentId)
+    public async Task UpdatePaymentStatusAsync(string internalPaymentId, string status, string mpPaymentId)
     {
-        var query = _context.Payments
-            .WhereEqualTo("MercadoPagoPreferenceId", preferenceId);
+    var docRef = _context.Payments.Document(internalPaymentId);
 
-        var snapshot = await query.GetSnapshotAsync();
-
-        var doc = snapshot.Documents.FirstOrDefault();
-
-        if (doc == null) return;
-
-        await doc.Reference.UpdateAsync(new Dictionary<string, object>
-        {
-            ["Status"] = status,
-            ["MercadoPagoPaymentId"] = mpPaymentId,
-            ["ApprovedAt"] = DateTime.UtcNow
-        });
+    await docRef.UpdateAsync(new Dictionary<string, object>
+    {
+        { "Status", status },
+        { "MercadoPagoPaymentId", mpPaymentId },
+        { "UpdatedAt", Timestamp.GetCurrentTimestamp() }
+    });
     }
 }

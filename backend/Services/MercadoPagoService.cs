@@ -13,32 +13,33 @@ namespace api_payment.Services;
 public class MercadoPagoService
 {
     //metodo que recebe um dto, e devolve uma tupla com preferenceID e checkoutUrl
-    public async Task<(string preferenceId, string checkoutUrl)> CreatePaymentAsync(CreatePaymentDto dto)
+    public async Task<(string preferenceId, string checkoutUrl)> CreatePaymentAsync(
+        CreatePaymentDto dto,
+        string internalPaymentId)
     {
-        //aqui é o request, o obj que será enviado para o mp
-        //preferencerequest define os atributos
         var request = new PreferenceRequest
         {
-            //o mercado pago espera uma lista
+            ExternalReference = internalPaymentId,
+
+            NotificationUrl = "https://supreme-erupt-sheep.ngrok-free.dev/api/payment/webhook",
+
             Items = new List<PreferenceItemRequest>
+        {
+            new PreferenceItemRequest
             {
-                //aqui define o item do pagamento
-                new PreferenceItemRequest
-                {
-                    Title = dto.Description,
-                    Quantity = 1,
-                    CurrencyId = "BRL",
-                    UnitPrice = Convert.ToDecimal(dto.Amount)
-                }
+                Title = dto.Description,
+                Quantity = 1,
+                CurrencyId = "BRL",
+                UnitPrice = Convert.ToDecimal(dto.Amount)
             }
+        }
         };
 
-        //aqui cria o cliente que conversa com o mp
         var client = new PreferenceClient();
-        //e aqui acontence a chamada real para a api do mercado pago, a request
+
         Preference response = await client.CreateAsync(request);
-        //retorna o que precisa para a aplicacao, criando o id e o url de checkout, link do front end para o user pagar
-        return(response.Id, response.InitPoint);
+
+        return (response.Id, response.InitPoint);
     }
 
     public async Task<Payment> GetPaymentAsync(long paymentId)

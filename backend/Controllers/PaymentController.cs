@@ -14,7 +14,6 @@ namespace api_payment.Controllers;
 public class PaymentController : ControllerBase
 {
     private readonly MercadoPagoService _mpService;
-
     private readonly FirebaseService _firebase;
     public PaymentController(MercadoPagoService mpService, FirebaseService firebase)
     {
@@ -26,13 +25,16 @@ public class PaymentController : ControllerBase
     [HttpPost("create")]
     public async Task<IActionResult> CreatePayment([FromBody] CreatePaymentDto dto)
     {
+
+        var internalPaymentId = Guid.NewGuid().ToString();
+
         //aqui ele cria o obj e manda para ao mp, devolvendo o id e link do checkout
-        var (preferenceId, checkoutUrl) = await _mpService.CreatePaymentAsync(dto);
+        var (preferenceId, checkoutUrl) = await _mpService.CreatePaymentAsync(dto, internalPaymentId);
 
         //depois ele monta o registro interno, obj que será salvo no firebase
         var payment = new PaymentModel
         {
-            Id = Guid.NewGuid().ToString(),
+            Id = internalPaymentId,
             Amount = dto.Amount,
             Description = dto.Description,
             MercadoPagoPreferenceId = preferenceId,
@@ -55,20 +57,43 @@ public class PaymentController : ControllerBase
     [HttpPost("webhook")]
     public async Task<IActionResult> WebHook([FromBody] MercadoPagoWebhookDto data)
     {
-        //o webook manda o id como string e o sdk do mp espera o id como long, pq os ids podem ser longos
-        long paymentId = long.Parse(data.Data.Id);
-        //ela consulta o pagamento real no mercado pago usando o payment id, recebido pelo webhook
-        var payment = await _mpService.GetPaymentAsync(paymentId);
+        if (data?.Data?.Id == null)
+        {
+            return BadRequest("Webhook sem data.id");
+        }
 
-        //aqui ele pega o status do mp e atribui
-        string status = payment.Status;
-        //pega o id do mp para string para salvar no firebase
-        string? preferenceId = payment.Order.Id.ToString();
-        //chama o service do firebase e atualiza o documento 
-        //recebe o id para localizar o pagamento, status e id real do pagamento no mp
-        await _firebase.UpdatePaymentStatusAsync(preferenceId, status, paymentId.ToString());
+        if (!long.TryParse(data.Data.Id, out var mercadoPagoPaymentId))
+        {
+            return BadRequest("PaymentId inválido");
+        }
 
-        return Ok();
+        var mercadoPagoPayment = await _mpService.GetPaymentAsync(mercadoPagoPaymentId);
+
+        var status = mercadoPagoPayment.Status;
+        var internalPaymentId = mercadoPagoPayment.ExternalReference;
+
+        if (string.IsNullOrWhiteSpace(internalPaymentId))
+        {
+            return Ok(new
+            {
+                message = "Pagamento sem external_reference",
+                mercadoPagoPaymentId,
+                status
+            });
+        }
+
+        await _firebase.UpdatePaymentStatusAsync(
+            internalPaymentId,
+            status,
+            mercadoPagoPaymentId.ToString()
+        );
+
+        return Ok(new
+        {
+            message = "Webhook processado",
+            mercadoPagoPaymentId,
+            internalPaymentId,
+            status
+        });
     }
-
 }

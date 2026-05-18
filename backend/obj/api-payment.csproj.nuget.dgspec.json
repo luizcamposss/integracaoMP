@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\159347624\\Documents\\integrationMP\\backend\\api-payment.csproj": {}
+    "/Users/luizcampos/Documents/integracaoMP/backend/api-payment.csproj": {}
   },
   "projects": {
-    "C:\\Users\\159347624\\Documents\\integrationMP\\backend\\api-payment.csproj": {
+    "/Users/luizcampos/Documents/integracaoMP/backend/api-payment.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\159347624\\Documents\\integrationMP\\backend\\api-payment.csproj",
+        "projectUniqueName": "/Users/luizcampos/Documents/integracaoMP/backend/api-payment.csproj",
         "projectName": "api-payment",
-        "projectPath": "C:\\Users\\159347624\\Documents\\integrationMP\\backend\\api-payment.csproj",
-        "packagesPath": "C:\\Users\\159347624\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\159347624\\Documents\\integrationMP\\backend\\obj\\",
+        "projectPath": "/Users/luizcampos/Documents/integracaoMP/backend/api-payment.csproj",
+        "packagesPath": "/Users/luizcampos/.nuget/packages/",
+        "outputPath": "/Users/luizcampos/Documents/integracaoMP/backend/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\159347624\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/Users/luizcampos/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -45,7 +45,7 @@
           "dependencies": {
             "DotNetEnv": {
               "target": "Package",
-              "version": "[3.1.1, )"
+              "version": "[3.2.0, )"
             },
             "FirebaseAdmin": {
               "target": "Package",
@@ -91,7 +91,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.421/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
